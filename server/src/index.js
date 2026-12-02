@@ -39,7 +39,7 @@ app.use((err, req, res, next) => {
 mongoose
   .connect(MONGODB_URI)
   .then(() => {
-    console.log('Connected to MongoDB:', MONGODB_URI);
+    console.log('Connected to MongoDB');
     app.listen(PORT, () => {
       console.log(`Motobond Industries API running on port ${PORT}`);
     });
