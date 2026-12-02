@@ -61,6 +61,17 @@ npm run dev
 
 Open `http://localhost:5173` in your browser.
 
+## Deploying the API to Vercel
+
+Create a separate Vercel project for the backend and set its root directory to `server/`. The `api/[...path].js` function forwards API requests to the Express app and reuses the MongoDB connection within a warm function instance.
+
+Set these Vercel environment variables:
+
+- `MONGODB_URI`: your MongoDB Atlas connection string
+- `CLIENT_URL`: the deployed frontend URL (comma-separated if allowing multiple origins)
+
+The backend health check is available at `/api/health`. Keep the frontend's `VITE_API_URL` set to the deployed backend URL ending in `/api`.
+
 ## API Endpoints Summary
 
 | Method | Endpoint | Description |
