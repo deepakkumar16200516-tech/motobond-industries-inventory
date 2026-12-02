@@ -5,6 +5,7 @@ const helmet = require('helmet');
 const compression = require('compression');
 const morgan = require('morgan');
 
+const connectDB = require('./db');
 const apiRoutes = require('./routes/api');
 
 const app = express();
@@ -18,6 +19,10 @@ app.use(
 );
 app.use(express.json({ limit: '2mb' }));
 app.use(morgan('dev'));
+
+app.use((req, res, next) => {
+  connectDB().then(() => next()).catch(next);
+});
 
 app.use('/api', apiRoutes);
 

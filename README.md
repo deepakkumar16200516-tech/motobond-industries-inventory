@@ -63,7 +63,7 @@ Open `http://localhost:5173` in your browser.
 
 ## Deploying the API to Vercel
 
-Create a separate Vercel project for the backend and set its root directory to `server/`. The `api/[...path].js` function forwards API requests to the Express app and reuses the MongoDB connection within a warm function instance.
+Create a separate Vercel project for the backend, set its root directory to `server/`, and select the Express framework preset. Vercel serves the Express application exported by `src/index.js`; MongoDB connections are reused within warm function instances.
 
 Set these Vercel environment variables:
 
